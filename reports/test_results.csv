@@ -1,0 +1,6 @@
+check,result,details
+India daily records exist,PASS,597 national records
+No duplicate region/date records,PASS,Key: Region_Code + Date
+Seven-day average matches rolling calculation,PASS,First six values are blank by definition
+Regional daily totals reconcile with India,WARNING,3 date(s) differ; source India aggregate is retained
+Negative daily corrections retained,PASS,58 negative records

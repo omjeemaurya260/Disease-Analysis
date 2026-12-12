@@ -1,0 +1,137 @@
+-- Create each measure separately with Modeling > New measure.
+-- COVID is the cleaned CSV table; DateTable[Date] must have an active relationship to COVID[Date].
+
+Daily Cases =
+CALCULATE (
+    SUM ( COVID[Daily_Confirmed] ),
+    REMOVEFILTERS ( COVID[Region], COVID[Region_Code], COVID[Region_Type] ),
+    COVID[Region_Code] = "TT"
+)
+
+Daily Recoveries =
+CALCULATE (
+    SUM ( COVID[Daily_Recovered] ),
+    REMOVEFILTERS ( COVID[Region], COVID[Region_Code], COVID[Region_Type] ),
+    COVID[Region_Code] = "TT"
+)
+
+Daily Deaths =
+CALCULATE (
+    SUM ( COVID[Daily_Deaths] ),
+    REMOVEFILTERS ( COVID[Region], COVID[Region_Code], COVID[Region_Type] ),
+    COVID[Region_Code] = "TT"
+)
+
+Confirmed Cases =
+VAR SelectedDate = MAX ( DateTable[Date] )
+RETURN
+    CALCULATE (
+        SUM ( COVID[Cumulative_Confirmed] ),
+        REMOVEFILTERS ( COVID[Region], COVID[Region_Code], COVID[Region_Type] ),
+        COVID[Region_Code] = "TT",
+        DateTable[Date] = SelectedDate
+    )
+
+Recovered Cases =
+VAR SelectedDate = MAX ( DateTable[Date] )
+RETURN
+    CALCULATE (
+        SUM ( COVID[Cumulative_Recovered] ),
+        REMOVEFILTERS ( COVID[Region], COVID[Region_Code], COVID[Region_Type] ),
+        COVID[Region_Code] = "TT",
+        DateTable[Date] = SelectedDate
+    )
+
+Deaths =
+VAR SelectedDate = MAX ( DateTable[Date] )
+RETURN
+    CALCULATE (
+        SUM ( COVID[Cumulative_Deaths] ),
+        REMOVEFILTERS ( COVID[Region], COVID[Region_Code], COVID[Region_Type] ),
+        COVID[Region_Code] = "TT",
+        DateTable[Date] = SelectedDate
+    )
+
+Recovery Rate % =
+DIVIDE ( [Recovered Cases], [Confirmed Cases] )
+
+Case Fatality Rate % =
+DIVIDE ( [Deaths], [Confirmed Cases] )
+
+Seven Day Average =
+VAR EndDate = MAX ( DateTable[Date] )
+VAR SevenDates =
+    CALCULATETABLE (
+        DATESBETWEEN ( DateTable[Date], EndDate - 6, EndDate ),
+        REMOVEFILTERS ( DateTable )
+    )
+RETURN
+    AVERAGEX ( SevenDates, [Daily Cases] )
+
+Region Confirmed Cases =
+VAR SelectedDate = MAX ( DateTable[Date] )
+RETURN
+    CALCULATE (
+        SUM ( COVID[Cumulative_Confirmed] ),
+        KEEPFILTERS ( COVID[Region_Type] = "STATE_UT" ),
+        DateTable[Date] = SelectedDate
+    )
+
+Region Deaths =
+VAR SelectedDate = MAX ( DateTable[Date] )
+RETURN
+    CALCULATE (
+        SUM ( COVID[Cumulative_Deaths] ),
+        KEEPFILTERS ( COVID[Region_Type] = "STATE_UT" ),
+        DateTable[Date] = SelectedDate
+    )
+
+Region Recoveries =
+VAR SelectedDate = MAX ( DateTable[Date] )
+RETURN
+    CALCULATE (
+        SUM ( COVID[Cumulative_Recovered] ),
+        KEEPFILTERS ( COVID[Region_Type] = "STATE_UT" ),
+        DateTable[Date] = SelectedDate
+    )
+
+Region Recovery Rate % =
+DIVIDE ( [Region Recoveries], [Region Confirmed Cases] )
+
+Region Case Fatality Rate % =
+DIVIDE ( [Region Deaths], [Region Confirmed Cases] )
+
+Region Daily Cases =
+CALCULATE (
+    SUM ( COVID[Daily_Confirmed] ),
+    KEEPFILTERS ( COVID[Region_Type] = "STATE_UT" )
+)
+
+Region Daily Recoveries =
+CALCULATE (
+    SUM ( COVID[Daily_Recovered] ),
+    KEEPFILTERS ( COVID[Region_Type] = "STATE_UT" )
+)
+
+Region Daily Deaths =
+CALCULATE (
+    SUM ( COVID[Daily_Deaths] ),
+    KEEPFILTERS ( COVID[Region_Type] = "STATE_UT" )
+)
+
+Region Seven Day Average =
+VAR EndDate = MAX ( DateTable[Date] )
+VAR SevenDates =
+    CALCULATETABLE (
+        DATESBETWEEN ( DateTable[Date], EndDate - 6, EndDate ),
+        REMOVEFILTERS ( DateTable )
+    )
+RETURN
+    AVERAGEX ( SevenDates, [Region Daily Cases] )
+
+Selected Region Name =
+SELECTEDVALUE ( COVID[Region], "Select one state or union territory" )
+
+-- Format the following measures as Percentage in Measure tools:
+-- Recovery Rate %, Case Fatality Rate %, Region Recovery Rate %, Region Case Fatality Rate %.
+-- Format seven-day averages as decimal numbers; totals as whole numbers with thousands separators.

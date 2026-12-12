@@ -1,0 +1,111 @@
+{
+  "data_source": "COVID19-India state_wise_daily.csv",
+  "coverage_start": "2020-03-14",
+  "coverage_end": "2021-10-31",
+  "national_totals_from_daily_reports": {
+    "confirmed": 34284758,
+    "recovered": 33661182,
+    "deaths": 458475
+  },
+  "latest_day": {
+    "date": "2021-10-31",
+    "new_confirmed": 12907,
+    "new_recovered": 13152,
+    "new_deaths": 251,
+    "seven_day_average_confirmed": 13724.43
+  },
+  "peak_seven_day_average": {
+    "date": "2021-05-08",
+    "value": 392331.29
+  },
+  "latest_recovery_rate_pct": 98.1812,
+  "latest_case_fatality_rate_pct": 1.3373,
+  "highest_valid_region_recovery_rate": {
+    "region": "Arunachal Pradesh",
+    "rate_pct": 99.3074
+  },
+  "highest_valid_region_case_fatality_rate": {
+    "region": "Punjab",
+    "rate_pct": 2.7488
+  },
+  "latest_region_rate_anomalies": [
+    {
+      "region": "Dadra and Nagar Haveli and Daman and Diu",
+      "recovery_rate_pct": 100.1613,
+      "case_fatality_rate_pct": 0.0379
+    }
+  ],
+  "top_regions_by_cumulative_confirmed": [
+    {
+      "region": "Maharashtra",
+      "confirmed": 6611078,
+      "deaths": 140215,
+      "recovery_rate_pct": 97.5724,
+      "case_fatality_rate_pct": 2.1209
+    },
+    {
+      "region": "Kerala",
+      "confirmed": 4968657,
+      "deaths": 31682,
+      "recovery_rate_pct": 97.7563,
+      "case_fatality_rate_pct": 0.6376
+    },
+    {
+      "region": "Karnataka",
+      "confirmed": 2988333,
+      "deaths": 38089,
+      "recovery_rate_pct": 98.4354,
+      "case_fatality_rate_pct": 1.2746
+    },
+    {
+      "region": "Tamil Nadu",
+      "confirmed": 2702623,
+      "deaths": 36116,
+      "recovery_rate_pct": 98.2385,
+      "case_fatality_rate_pct": 1.3363
+    },
+    {
+      "region": "Andhra Pradesh",
+      "confirmed": 2066450,
+      "deaths": 14373,
+      "recovery_rate_pct": 99.0937,
+      "case_fatality_rate_pct": 0.6955
+    },
+    {
+      "region": "Uttar Pradesh",
+      "confirmed": 1710168,
+      "deaths": 22900,
+      "recovery_rate_pct": 98.6551,
+      "case_fatality_rate_pct": 1.339
+    },
+    {
+      "region": "West Bengal",
+      "confirmed": 1592908,
+      "deaths": 19141,
+      "recovery_rate_pct": 98.2776,
+      "case_fatality_rate_pct": 1.2016
+    },
+    {
+      "region": "Delhi",
+      "confirmed": 1439870,
+      "deaths": 25091,
+      "recovery_rate_pct": 98.2332,
+      "case_fatality_rate_pct": 1.7426
+    },
+    {
+      "region": "Odisha",
+      "confirmed": 1041457,
+      "deaths": 8386,
+      "recovery_rate_pct": 98.818,
+      "case_fatality_rate_pct": 0.8052
+    },
+    {
+      "region": "Chhattisgarh",
+      "confirmed": 1006052,
+      "deaths": 13577,
+      "recovery_rate_pct": 98.6191,
+      "case_fatality_rate_pct": 1.3495
+    }
+  ],
+  "interpretation_note": "Cumulative totals are sums of the daily reports in this dataset's coverage window. They may differ slightly from separately published cumulative snapshots."
+}

@@ -1,0 +1,5 @@
+check,severity,affected_rows,details
+negative_reporting_corrections,WARNING,58,Negative daily corrections are retained as reported; do not clamp them to zero.
+recovery_rate_outside_0_100_pct,WARNING,94,"Source-derived ratios outside 0-100% are retained and flagged, not clipped."
+india_vs_state_daily_totals,WARNING,3,Dates where summed regional values (including unassigned) differ from India; source totals are retained.
+source_rows_processed,INFO,1791,Processed 1791 source rows across 39 regions and 597 dates.
