@@ -4,7 +4,7 @@
 -- Run this file only after schema.sql and the CSV import have completed.
 
 MERGE INTO DIM_COUNTRY target
-USING (
+USING ( 
     SELECT DISTINCT COUNTRY_NAME,
            CASE WHEN COUNTRY_NAME = 'India' THEN 'IND' ELSE 'UNK' END AS COUNTRY_CODE
     FROM STG_COVID
