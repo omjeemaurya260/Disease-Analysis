@@ -19,7 +19,7 @@ def analyze_dataset(clean_path: Path = CLEAN_FILE, report_dir: Path = REPORT_DIR
     india = data.loc[data["Region_Code"] == "TT"].sort_values("Date")
     if india.empty:
         raise ValueError("Cleaned data has no India (TT) aggregate rows.")
-
+ 
     latest = india.iloc[-1]
     peak_index = india["Seven_Day_Avg_Confirmed"].idxmax()
     peak = india.loc[peak_index]
